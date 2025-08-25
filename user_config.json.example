@@ -1,0 +1,5 @@
+{
+  "workspace_id": "your_workspace_id_here",
+  "api_base": "https://app.briefhq.ai",
+  "api_token": "your_api_token_here"
+}

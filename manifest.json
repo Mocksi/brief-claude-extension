@@ -1,0 +1,71 @@
+{
+  "dxt_version": "0.1",
+  "name": "brief",
+  "version": "1.0.0",
+  "display_name": "Brief",
+  "description": "Access your company's business context, decisions, and constraints directly within Claude Desktop conversations.",
+  "author": {
+    "name": "Mocksi.ai Inc",
+    "email": "hello@mocksi.ai",
+    "url": "https://briefhq.ai"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.js"],
+      "env": {
+        "WORKSPACE_ID": "${user_config.workspace_id}",
+        "API_BASE": "${user_config.api_base}",
+        "API_TOKEN": "${user_config.api_token}"
+      }
+    }
+  },
+  "user_config": {
+    "workspace_id": {
+      "type": "string",
+      "title": "Workspace ID",
+      "description": "Your Brief workspace identifier (e.g., 'acme-corp')",
+      "required": true
+    },
+    "api_base": {
+      "type": "string",
+      "title": "API Base URL",
+      "description": "Brief API endpoint",
+      "default": "https://app.briefhq.ai"
+    },
+    "api_token": {
+      "type": "string",
+      "title": "API Token",
+      "description": "Your Brief API token for authentication",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "brief_discover_context",
+      "description": "Discover available business context for your task"
+    },
+    {
+      "name": "brief_plan_context", 
+      "description": "Plan what context to retrieve and get implementation guidance"
+    },
+    {
+      "name": "brief_get_context",
+      "description": "Fetch focused, task-relevant business context"
+    },
+    {
+      "name": "brief_guard_approach",
+      "description": "Check if an approach conflicts with company decisions"
+    },
+    {
+      "name": "brief_record_decision",
+      "description": "Record a new architectural or business decision"
+    },
+    {
+      "name": "brief_confirm_decision",
+      "description": "Confirm a decision to make it permanent"
+    }
+  ]
+}
